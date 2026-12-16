@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{.Scenario}} · {{.RunTag}}</title>
+<style>
+  :root { --ink:#0f172a; --muted:#64748b; --line:#e2e8f0; --soft:#f8fafc; --good:#16a34a; --bad:#dc2626; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:#f1f5f9; }
+  main { max-width:1100px; margin:0 auto; padding:28px 20px 60px; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:flex-start; }
+  h1 { margin:0; font-size:22px; }
+  h2 { margin:0 0 12px; font-size:16px; }
+  .sub { color:var(--muted); }
+  .badge { padding:6px 14px; border-radius:999px; font-weight:700; color:#fff; }
+  .pass { background:var(--good); } .fail { background:var(--bad); }
+  section { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin-top:18px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:18px; }
+  .tile { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .tile b { display:block; font-size:24px; margin-top:4px; }
+  .tile span { color:var(--muted); font-size:12px; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:12px; color:var(--muted); font-weight:600; background:var(--soft); }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .ok { color:var(--good); font-weight:600; } .no { color:var(--bad); font-weight:600; }
+  .bar { height:8px; background:#dbeafe; border-radius:4px; min-width:120px; }
+  .bar i { display:block; height:8px; background:#2563eb; border-radius:4px; }
+  svg { width:100%; height:auto; }
+  svg .grid { stroke:var(--line); } svg .tick { font-size:11px; fill:var(--muted); }
+  .legend { display:flex; flex-wrap:wrap; gap:14px; margin-top:6px; font-size:12px; color:var(--muted); }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px; }
+  .grid2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
+  .grid2 section { margin-top:0; }
+  .stop { background:#fef2f2; border-color:#fecaca; color:#991b1b; }
+  code { font-size:12px; }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>{{.Scenario}}</h1>
+    <div class="sub">Run {{.RunTag}} · {{.StartedAt.Format "2 Jan 2006 15:04"}} · took {{.Duration}} · ECS {{.ECSURL}}</div>
+    {{if .ExamID}}<div class="sub">Exam {{.ExamName}} · {{.Format}} · {{len .Sessions}} session(s) · {{.Delivery}} · time trap {{.TimeTrap}} min</div>{{end}}
+  </div>
+  {{if .Passed}}<span class="badge pass">PASSED</span>{{else}}<span class="badge fail">FAILED</span>{{end}}
+</header>
+
+{{if .StopReason}}<section class="stop"><b>Run stopped:</b> {{.StopReason}}</section>{{end}}
+
+<div class="tiles">
+  <div class="tile"><span>Sessions</span><b>{{len .Sessions}}</b></div>
+  <div class="tile"><span>Centres</span><b>{{len .Centres}}</b></div>
+  <div class="tile"><span>Sittings (all sessions)</span><b>{{.Sitters}}</b></div>
+  <div class="tile"><span>Started</span><b>{{index .Result.Tally "started"}}</b></div>
+  <div class="tile"><span>Submitted</span><b>{{index .Result.Tally "submitted"}}</b></div>
+  <div class="tile"><span>Requests and socket events</span><b>{{.Metrics.Requests}}</b></div>
+  <div class="tile"><span>Error rate</span><b>{{.ErrorRate}}</b></div>
+</div>
+
+<section>
+  <h2>Checks</h2>
+  <table>
+    <tr><th>Check</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+    {{range .Checks}}<tr><td>{{.Name}}</td><td>{{.Expected}}</td><td>{{.Actual}}</td><td>{{if .OK}}<span class="ok">pass</span>{{else}}<span class="no">fail</span>{{end}}</td></tr>{{end}}
+  </table>
+</section>
+
+<section>
+  <h2>Sessions</h2>
+  <table>
+    <tr><th>Session</th><th>When</th><th>Papers</th><th class="num">Sittings</th><th class="num">Started</th><th class="num">Submitted</th><th class="num">Still writing</th><th>Centres (session · upload)</th></tr>
+    {{range .Sessions}}<tr>
+      <td>{{.Name}}<div class="sub"><code>{{.Code}}</code></div></td>
+      <td>{{.Date}}<div class="sub">{{.Start}}–{{.End}}</div></td>
+      <td>{{range .Papers}}<div><b>{{.Code}}</b> {{.Name}}: {{.Questions}} questions <span class="sub">({{.Source}})</span></div>{{end}}</td>
+      <td class="num">{{.Candidates}}</td>
+      <td class="num">{{index .Tally "started"}}</td>
+      <td class="num">{{index .Tally "submitted"}}</td>
+      <td class="num">{{index .Tally "still writing at end"}}</td>
+      <td>{{range .Centres}}<div>{{.Code}}: {{.SessionStatus}} · {{.Upload}}</div>{{end}}</td>
+    </tr>{{end}}
+  </table>
+</section>
+
+<section>
+  <h2>Candidates over time</h2>
+  <p class="sub">One curve per session, in order.</p>
+  {{.StatesChart}}
+</section>
+
+<section>
+  <h2>Traffic</h2>
+  {{.TrafficChart}}
+</section>
+
+<section>
+  <h2>Response times</h2>
+  <table>
+    <tr><th>Call</th><th class="num">Count</th><th class="num">Errors</th><th class="num">p50 ms</th><th class="num">p95 ms</th><th class="num">p99 ms</th><th class="num">Max ms</th><th>p95</th></tr>
+    {{range .Ops}}<tr>
+      <td><code>{{.Name}}</code>{{if .ErrorKinds}}<div class="no" style="font-weight:400;font-size:12px">{{.ErrorKinds}}</div>{{end}}</td>
+      <td class="num">{{.Count}}</td><td class="num">{{.Errors}}</td>
+      <td class="num">{{ms .P50Ms}}</td><td class="num">{{ms .P95Ms}}</td><td class="num">{{ms .P99Ms}}</td><td class="num">{{ms .MaxMs}}</td>
+      <td><div class="bar"><i style="width:{{printf "%.1f" .Bar}}%"></i></div></td>
+    </tr>{{end}}
+  </table>
+</section>
+
+<section>
+  <h2>Phases</h2>
+  <table>
+    <tr><th>Phase</th><th class="num">Started</th><th class="num">Took</th><th>Result</th></tr>
+    {{range .Phases}}<tr><td>{{.Name}}</td><td class="num">{{seconds .At}}</td><td class="num">{{seconds .Seconds}}</td><td>{{if .OK}}<span class="ok">ok</span>{{else}}<span class="no">{{.Error}}</span>{{end}}</td></tr>{{end}}
+  </table>
+</section>
+
+<section>
+  <h2>Centres</h2>
+  <table>
+    <tr><th>Centre</th><th>EDS</th><th class="num">Candidates</th><th>ECS downloaded</th><th>ECS uploaded</th><th class="num">ECS reported</th></tr>
+    {{range .Centres}}<tr><td>{{.Code}}{{if .Created}} <span class="sub">(new)</span>{{end}}</td><td>{{.EDS}}</td><td class="num">{{.Candidates}}</td><td>{{yesno .ECSDownloaded}}</td><td>{{yesno .ECSUploaded}}</td><td class="num">{{deref .ECSReported}}</td></tr>{{end}}
+  </table>
+</section>
+
+<div class="grid2" style="margin-top:18px">
+  <section>
+    <h2>Planned behaviour</h2>
+    <table>{{range .PlannedRows}}<tr><td>{{.Name}}</td><td class="num">{{.Value}}</td></tr>{{end}}</table>
+  </section>
+  <section>
+    <h2>What happened</h2>
+    <table>{{range .TallyRows}}<tr><td>{{.Name}}</td><td class="num">{{.Value}}</td></tr>{{end}}</table>
+  </section>
+</div>
+
+<section>
+  <h2>Problems ({{.Metrics.ProblemsTotal}})</h2>
+  {{if .Metrics.Problems}}
+  <table>
+    <tr><th class="num">At</th><th>Who</th><th>What</th><th>Detail</th></tr>
+    {{range .Metrics.Problems}}<tr><td class="num">{{seconds .At}}</td><td>{{.Who}}</td><td>{{.What}}</td><td>{{.Detail}}</td></tr>{{end}}
+  </table>
+  {{if gt .Metrics.ProblemsTotal (len .Metrics.Problems)}}<p class="sub">Showing the first {{len .Metrics.Problems}}. All counts are in result.json.</p>{{end}}
+  {{else}}<p class="sub">None.</p>{{end}}
+</section>
+</main>
+</body>
+</html>

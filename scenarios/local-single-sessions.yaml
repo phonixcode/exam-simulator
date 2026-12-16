@@ -1,0 +1,43 @@
+# SINGLE format: one paper per session, sessions back to back from now.
+# Candidates only sit the sessions for papers in their combination.
+name: Local single-paper sessions
+timezone: Africa/Lagos
+
+ecs:
+  url: http://localhost:3003/api
+  email: ${ECS_EMAIL}
+  password: ${ECS_PASSWORD}
+
+eds:
+  - url: http://localhost:3002
+
+exam:
+  name: Simulated single-paper exam
+  format: SINGLE
+  deliveryMethod: WEB_CBT
+  timeTrapMinutes: 60
+  sessions:
+    - { name: Mathematics, durationMinutes: 7, papers: [MTH] }
+    - { name: Physics, durationMinutes: 7, papers: [PHY] }
+    - { name: Government, durationMinutes: 7, papers: [GOV] }
+  papers:
+    - { code: MTH, name: Mathematics, style: maths, generate: { MCQ: 25, FILL_IN_THE_BLANK: 5 } }
+    - { code: PHY, name: Physics, generate: { MCQ: 30 } }
+    - { code: GOV, name: Government, generate: { MCQ: 30 } }
+
+centres:
+  generate: 2
+
+candidates:
+  perCentre: 30
+  combinations:
+    - { papers: [MTH, PHY], share: 0.5 }
+    - { papers: [GOV], share: 0.3 }
+    - { papers: [MTH, PHY, GOV], share: 0.2 }
+
+behaviour:
+  paceMinutes: 3
+  stillWritingHoldSeconds: 20
+
+thresholds:
+  maxErrorRate: 0.01

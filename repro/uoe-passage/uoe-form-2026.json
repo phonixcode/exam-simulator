@@ -1,0 +1,1524 @@
+[
+ {
+  "grouped": true,
+  "objective": [
+   {
+    "order": 1,
+    "type": "MCQ",
+    "question": "<p>Read the passage below and answer questions 1 to 5. When the first mobile-money agent set up a small umbrella stand at Oja Tuntun market in 2019, the traders laughed at him. Mama Bisi, who had sold peppers there for thirty years, told him plainly that money she could not hold in her hand was no money at all. Cash, after all, had served her well. She kept it tied in a knot at the corner of her wrapper by day and hidden in a tin beneath her bed by night. Five years later, the same Mama Bisi has a QR code taped to her pepper basket. The change did not come from advertisements or from the lectures of bank officials. It came, as such changes often do, from necessity. During a long scarcity of naira notes, customers arrived at the market with full accounts and empty pockets. Traders who refused transfers watched their tomatoes rot, while those who accepted them sold out before noon. Mama Bisi, never one to ignore a lesson twice, opened an account the following week. The benefits have been real. Traders no longer travel long distances to deposit their takings, and thieves who once trailed market women home have found the business less rewarding. Some traders have used their transaction records to obtain small loans, something no bank would have considered when their only evidence of income was a worn notebook. Yet the new system has its own hazards. Network failures can freeze a sale for minutes while an impatient customer drifts to the next stall. Fraudsters send fake alerts, counting on a busy trader not to check her balance. And the older women, whose eyes are weaker than their memories, depend on grandchildren to read the small print on their phones. None of this has persuaded Mama Bisi to return to her tin. 'The phone has its own wahala,' she admits, 'but at least it does not get eaten by rats.' Question: How did the traders at Oja Tuntun first react to the mobile-money agent?</p>",
+    "options": [
+     {
+      "option": "<p>They welcomed him eagerly</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>They laughed at him</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>They reported him to bank officials</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>They took no notice of him</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 2,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'The change did not come from advertisements or from the lectures of bank officials. It came, as such changes often do, from necessity.' The necessity referred to was</p>",
+    "options": [
+     {
+      "option": "<p>a shortage of naira notes</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>the lectures of bank officials</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>the activities of market thieves</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>the destruction of cash by rats</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 3,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'Mama Bisi, never one to ignore a lesson twice, opened an account the following week.' This suggests that Mama Bisi</p>",
+    "options": [
+     {
+      "option": "<p>is stubborn and slow to accept change</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>had been cheated twice before</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>learns quickly from experience</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>dislikes being taught by others</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 4,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'Yet the new system has its own hazards.' Which of the following is NOT mentioned as one of these hazards?</p>",
+    "options": [
+     {
+      "option": "<p>Network failures</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>Fake payment alerts</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>The poor eyesight of older traders</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>High charges by mobile-money agents</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 5,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'thieves who once trailed market women home have found the business less rewarding.' This implies that</p>",
+    "options": [
+     {
+      "option": "<p>traders now carry less cash for thieves to steal</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>thieves have been arrested by the police</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>market women now go home in groups</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>thieves now use mobile money themselves</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   }
+  ]
+ },
+ {
+  "grouped": true,
+  "objective": [
+   {
+    "order": 6,
+    "type": "MCQ",
+    "question": "<p>In the passage below, the numbered gaps indicate missing words. Choose the option that best fills each gap. Every year, between November and February, the harmattan ...1... over much of West Africa. This dry, dusty wind blows from the Sahara and ...2... the sky with a thin brown haze. Visibility is often so ...3... that flights into northern airports are delayed or diverted. On the highways, motorists switch on their headlights in the middle of the day, yet accidents still increase as drivers misjudge the distance of oncoming vehicles. Mornings are cold, but by afternoon the temperature can ...4... sharply, and the air becomes so dry that lips crack and skin peels. Doctors report a ...5... in cases of catarrh, asthma and other respiratory ailments, and they advise people to drink plenty of water and to ...6... their noses and mouths when outdoors. Petty traders do brisk business in lip balm, body cream and woollen sweaters, which many people bring out only at this time of year. The season brings other dangers too. Dry grass ...7... fire easily, and a single cigarette thrown carelessly from a moving vehicle can ...8... an entire market. For all its discomforts, the harmattan is not without its admirers. Farmers use the dry, sunny days to ...9... their harvested grains, and many people welcome the cool nights as a ...10... from the heat of the rest of the year. In some northern towns, the end of the harvest is marked with festivals, and families gather around evening fires to tell stories that the young will one day tell their own children. Gap 1:</p>",
+    "options": [
+     {
+      "option": "<p>sets off</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>sets up</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>sets in</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>sets back</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 7,
+    "type": "MCQ",
+    "question": "<p>From the cloze passage: This dry, dusty wind blows from the Sahara and ...2... the sky with a thin brown haze. Gap 2:</p>",
+    "options": [
+     {
+      "option": "<p>fills</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>empties</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>clears</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>brightens</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 8,
+    "type": "MCQ",
+    "question": "<p>From the cloze passage: Visibility is often so ...3... that flights into northern airports are delayed or diverted. Gap 3:</p>",
+    "options": [
+     {
+      "option": "<p>high</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>clear</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>sharp</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>poor</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 9,
+    "type": "MCQ",
+    "question": "<p>From the cloze passage: Mornings are cold, but by afternoon the temperature can ...4... sharply. Gap 4:</p>",
+    "options": [
+     {
+      "option": "<p>fall</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>rise</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>freeze</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>settle</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 10,
+    "type": "MCQ",
+    "question": "<p>From the cloze passage: Doctors report a ...5... in cases of catarrh, asthma and other respiratory ailments. Gap 5:</p>",
+    "options": [
+     {
+      "option": "<p>drop</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>surge</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>pause</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>shortage</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 11,
+    "type": "MCQ",
+    "question": "<p>From the cloze passage: they advise people to drink plenty of water and to ...6... their noses and mouths when outdoors. Gap 6:</p>",
+    "options": [
+     {
+      "option": "<p>expose</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>open</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>blow</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>cover</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 12,
+    "type": "MCQ",
+    "question": "<p>From the cloze passage: Dry grass ...7... fire easily. Gap 7:</p>",
+    "options": [
+     {
+      "option": "<p>catches</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>keeps</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>makes</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>puts</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 13,
+    "type": "MCQ",
+    "question": "<p>From the cloze passage: a single cigarette thrown carelessly from a moving vehicle can ...8... an entire market. Gap 8:</p>",
+    "options": [
+     {
+      "option": "<p>rescue</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>insure</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>destroy</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>cool</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 14,
+    "type": "MCQ",
+    "question": "<p>From the cloze passage: Farmers use the dry, sunny days to ...9... their harvested grains. Gap 9:</p>",
+    "options": [
+     {
+      "option": "<p>irrigate</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>moisten</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>sow</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>dry</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 15,
+    "type": "MCQ",
+    "question": "<p>From the cloze passage: many people welcome the cool nights as a ...10... from the heat of the rest of the year. Gap 10:</p>",
+    "options": [
+     {
+      "option": "<p>reminder</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>respite</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>result</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>repeat</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   }
+  ],
+  "instruction": "<p><br></p>"
+ },
+ {
+  "grouped": true,
+  "objective": [
+   {
+    "order": 16,
+    "type": "MCQ",
+    "question": "<p>Read the passage below and answer questions 16 to 25. Mallam Idris retired from teaching after thirty-five years with a gratuity that would barely buy a second-hand car and a pension that arrived, when it arrived at all, three months late. His former colleagues expected him to return to his village and spend his days on the bench outside his house, commenting on passers-by. Instead, he converted the front room of that house into a library. The collection began with his own books: dog-eared school texts, a set of encyclopaedias bought on instalment in the 1980s, and novels whose covers had long since parted company with their pages. Neighbours who had nothing else to give brought old newspapers. A former pupil, now an engineer in Abuja, sent two cartons of storybooks and a solar lamp, so that children could read after dark when the electricity failed, as it usually did. At first only a handful of children came, mostly to escape the sun. Mallam Idris did not lecture them. He simply read aloud, choosing stories with dramatic endings and stopping just before the climax. 'The rest is on that shelf,' he would say, and return to his chair. Within a month the room was so crowded that he had to draw up a timetable. Not everyone approved. Some parents complained that their children now neglected their chores, and a local trader accused him of filling young heads with foreign ideas. Mallam Idris listened politely and changed nothing, except to add a shelf of books in Hausa. Last year, three of his young readers came first, second and fourth in the state essay competition. The local government chairman, who had ignored the library for six years, arrived with a photographer and the promise of a new building. Mallam Idris thanked him warmly and went back to reading to the children, who, he observed, had heard many promises but had never yet borrowed one from a shelf. Question: The passage is mainly about</p>",
+    "options": [
+     {
+      "option": "<p>government neglect of retired teachers</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>the danger of foreign ideas in children's books</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>a state essay competition</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>how a retired teacher built a reading culture in his village</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 17,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'His former colleagues expected him to return to his village and spend his days on the bench outside his house, commenting on passers-by.' His colleagues expected him to</p>",
+    "options": [
+     {
+      "option": "<p>live idly in retirement</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>buy a second-hand car</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>continue teaching in the city</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>open a school in his village</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 18,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'novels whose covers had long since parted company with their pages.' This means that the novels were</p>",
+    "options": [
+     {
+      "option": "<p>newly bound</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>borrowed from neighbours</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>badly worn, with their covers detached</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>written in Hausa</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 19,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'a solar lamp, so that children could read after dark when the electricity failed, as it usually did.' The lamp was needed because</p>",
+    "options": [
+     {
+      "option": "<p>the room had no windows</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>the power supply was unreliable</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>the children were afraid of the dark</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>the engineer insisted on it</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 20,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'He simply read aloud, choosing stories with dramatic endings and stopping just before the climax.' He stopped before the climax in order to</p>",
+    "options": [
+     {
+      "option": "<p>make the children want to read the rest themselves</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>save his voice for the next day</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>punish the children who were noisy</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>keep to the timetable he had drawn up</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 21,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'Within a month the room was so crowded that he had to draw up a timetable.' He drew up the timetable because</p>",
+    "options": [
+     {
+      "option": "<p>the parents demanded it</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>the chairman ordered it</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>the children always came late</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>too many children were coming at once</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 22,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'Mallam Idris listened politely and changed nothing, except to add a shelf of books in Hausa.' His response to his critics shows that he was</p>",
+    "options": [
+     {
+      "option": "<p>hot-tempered</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>easily discouraged</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>calm but firm</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>dishonest</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 23,
+    "type": "MCQ",
+    "question": "<p>From the passage above: which of the following did NOT contribute reading material to the library?</p>",
+    "options": [
+     {
+      "option": "<p>Mallam Idris himself</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>The local government chairman</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>A former pupil</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>The neighbours</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 24,
+    "type": "MCQ",
+    "question": "<p>From the passage above: 'The local government chairman, who had ignored the library for six years, arrived with a photographer and the promise of a new building.' The writer's attitude to the chairman is best described as</p>",
+    "options": [
+     {
+      "option": "<p>admiring</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>indifferent</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>fearful</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>gently ironic</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 25,
+    "type": "MCQ",
+    "question": "<p>From the passage above: the children 'had heard many promises but had never yet borrowed one from a shelf.' This remark suggests that Mallam Idris</p>",
+    "options": [
+     {
+      "option": "<p>valued real books more than official promises</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>expected the new building to arrive soon</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>wanted the chairman to donate a shelf</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>believed the children were too young to understand promises</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   }
+  ],
+  "instruction": "<p class=\"ql-align-justify\"><strong>This question is based on Kabir Alabi Garba’s <em>The Lekki Headmaster</em></strong></p>"
+ },
+ {
+  "grouped": false,
+  "objective": [
+   {
+    "order": 26,
+    "type": "MCQ",
+    "question": "<p>The new commissioner is a square peg in a round hole.</p>",
+    "options": [
+     {
+      "option": "<p>The commissioner is rigid in his views</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>The commissioner is unsuited to his post</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>The commissioner is dishonest</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>The commissioner is new to the job</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 27,
+    "type": "MCQ",
+    "question": "<p>Had Ada known about the strike, she would not have travelled.</p>",
+    "options": [
+     {
+      "option": "<p>Ada travelled because of the strike</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>Ada knew about the strike but still travelled</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>Ada travelled without knowing about the strike</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>Ada did not travel because of the strike</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 28,
+    "type": "MCQ",
+    "question": "<p>Tunde's apology was nothing but lip service.</p>",
+    "options": [
+     {
+      "option": "<p>Tunde's apology was insincere</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>Tunde apologised very loudly</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>Tunde's apology was written down</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>Tunde's apology was readily accepted</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 29,
+    "type": "MCQ",
+    "question": "<p>The minister's appeal for calm fell on deaf ears.</p>",
+    "options": [
+     {
+      "option": "<p>The audience was hard of hearing</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>The appeal could not be heard</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>The appeal was warmly applauded</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>The appeal was ignored</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 30,
+    "type": "MCQ",
+    "question": "<p>The passive form of 'They have done the work' is:</p>",
+    "options": [
+     {
+      "option": "<p>The work has been done by them</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>The work have been done</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>The work was done</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>The work is done</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 31,
+    "type": "MCQ",
+    "question": "<p>The judge was 'lenient' with the first offender.</p>",
+    "options": [
+     {
+      "option": "<p>merciful</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>tolerant</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>severe</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>gentle</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 32,
+    "type": "MCQ",
+    "question": "<p>Chika's 'meticulous' handling of the accounts impressed the auditors.</p>",
+    "options": [
+     {
+      "option": "<p>careless</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>thorough</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>precise</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>honest</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 33,
+    "type": "MCQ",
+    "question": "<p>The rebel leader remained 'defiant' after his arrest.</p>",
+    "options": [
+     {
+      "option": "<p>rebellious</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>bold</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>angry</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>submissive</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 34,
+    "type": "MCQ",
+    "question": "<p>The committee's report was 'scanty' on the crucial details.</p>",
+    "options": [
+     {
+      "option": "<p>meagre</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>comprehensive</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>insufficient</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>vague</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 35,
+    "type": "MCQ",
+    "question": "<p>Prices of foodstuffs have been 'escalating' since January.</p>",
+    "options": [
+     {
+      "option": "<p>soaring</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>falling</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>climbing</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>fluctuating</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 36,
+    "type": "MCQ",
+    "question": "<p>The villagers were 'apprehensive' about the approach of the flood.</p>",
+    "options": [
+     {
+      "option": "<p>excited</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>indifferent</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>angry</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>anxious</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 37,
+    "type": "MCQ",
+    "question": "<p>The lawyer's argument was so 'cogent' that the judge ruled in his favour.</p>",
+    "options": [
+     {
+      "option": "<p>lengthy</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>convincing</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>emotional</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>confusing</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 38,
+    "type": "MCQ",
+    "question": "<p>The principal 'reprimanded' the prefect for leaving his post.</p>",
+    "options": [
+     {
+      "option": "<p>scolded</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>praised</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>dismissed</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>promoted</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 39,
+    "type": "MCQ",
+    "question": "<p>After the floods, the government provided 'succour' to the displaced families.</p>",
+    "options": [
+     {
+      "option": "<p>punishment</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>transport</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>relief</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>information</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 40,
+    "type": "MCQ",
+    "question": "<p>The athlete's 'resilience' after the injury surprised everyone.</p>",
+    "options": [
+     {
+      "option": "<p>weakness</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>speed</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>anger</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>ability to recover quickly</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 41,
+    "type": "MCQ",
+    "question": "<p>The manager, together with his assistants, ___ expected at the meeting.</p>",
+    "options": [
+     {
+      "option": "<p>is</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>are</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>were</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>have been</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 42,
+    "type": "MCQ",
+    "question": "<p>I would rather you ___ the matter to the police.</p>",
+    "options": [
+     {
+      "option": "<p>report</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>reports</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>reported</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>will report</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 43,
+    "type": "MCQ",
+    "question": "<p>The doctor advised the patient to ___ smoking.</p>",
+    "options": [
+     {
+      "option": "<p>give in</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>give up</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>give off</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>give away</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 44,
+    "type": "MCQ",
+    "question": "<p>No sooner had we arrived ___ it started to rain.</p>",
+    "options": [
+     {
+      "option": "<p>when</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>then</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>before</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>than</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 45,
+    "type": "MCQ",
+    "question": "<p>The parcels were delivered to my brother and ___.</p>",
+    "options": [
+     {
+      "option": "<p>I</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>myself</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>me</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>mine</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 46,
+    "type": "MCQ",
+    "question": "<p>Emeka is one of the athletes who ___ represented Nigeria at the Olympics.</p>",
+    "options": [
+     {
+      "option": "<p>have</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>has</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>is</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>was</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 47,
+    "type": "MCQ",
+    "question": "<p>The suspect was charged ___ stealing a goat.</p>",
+    "options": [
+     {
+      "option": "<p>for</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>of</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>on</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>with</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 48,
+    "type": "MCQ",
+    "question": "<p>After years of quarrelling, the two families decided to bury the ___.</p>",
+    "options": [
+     {
+      "option": "<p>axe</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>hatchet</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>hoe</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>knife</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 49,
+    "type": "MCQ",
+    "question": "<p>The police are ___ the cause of the fire.</p>",
+    "options": [
+     {
+      "option": "<p>looking after</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>looking down on</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>looking into</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>looking up to</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 50,
+    "type": "MCQ",
+    "question": "<p>Identify the correctly used tense: By next week, I ___ my assignment.</p>",
+    "options": [
+     {
+      "option": "<p>will have finished</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>will finish</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>have finished</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>finished</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 51,
+    "type": "MCQ",
+    "question": "<p>The underlined letter is shown in capitals: wOmen</p>",
+    "options": [
+     {
+      "option": "<p>wean</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>busy</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>bury</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>wound</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 52,
+    "type": "MCQ",
+    "question": "<p>The underlined letters are shown in capitals: blOOd</p>",
+    "options": [
+     {
+      "option": "<p>food</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>good</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>goat</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>tongue</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 53,
+    "type": "MCQ",
+    "question": "<p>The underlined letters are shown in capitals: CHorus</p>",
+    "options": [
+     {
+      "option": "<p>character</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>church</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>machine</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>cheque</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "A",
+    "mark": 1.0
+   },
+   {
+    "order": 54,
+    "type": "MCQ",
+    "question": "<p>The underlined letters are shown in capitals: THomas</p>",
+    "options": [
+     {
+      "option": "<p>think</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>those</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>thyme</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>breathe</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 55,
+    "type": "MCQ",
+    "question": "<p>weight</p>",
+    "options": [
+     {
+      "option": "<p>height</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>straight</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>wheat</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>what</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 56,
+    "type": "MCQ",
+    "question": "<p>laugh</p>",
+    "options": [
+     {
+      "option": "<p>tough</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>staff</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>cough</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>loaf</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 57,
+    "type": "MCQ",
+    "question": "<p>certificate</p>",
+    "options": [
+     {
+      "option": "<p>CERtificate</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>certifiCATE</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>cerTIficate</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>certiFIcate</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   },
+   {
+    "order": 58,
+    "type": "MCQ",
+    "question": "<p>What is the primary stress in 'economics'?</p>",
+    "options": [
+     {
+      "option": "<p>eCO</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>ecoNO</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>eco no MICS</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>E</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "B",
+    "mark": 1.0
+   },
+   {
+    "order": 59,
+    "type": "MCQ",
+    "question": "<p>The governor COMMISSIONED the new hospital on Tuesday.</p>",
+    "options": [
+     {
+      "option": "<p>Did the governor commission the new school on Tuesday?</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>Did the commissioner commission the new hospital on Tuesday?</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>Did the governor commission the new hospital on Wednesday?</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>Did the governor close the new hospital on Tuesday?</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "D",
+    "mark": 1.0
+   },
+   {
+    "order": 60,
+    "type": "MCQ",
+    "question": "<p>Amina sent me THREE text messages last night.</p>",
+    "options": [
+     {
+      "option": "<p>Did Amina send you three emails last night?</p>",
+      "returnValue": "A"
+     },
+     {
+      "option": "<p>Did Amina send you three text messages this morning?</p>",
+      "returnValue": "B"
+     },
+     {
+      "option": "<p>Did Amina send you two text messages last night?</p>",
+      "returnValue": "C"
+     },
+     {
+      "option": "<p>Did Musa send you three text messages last night?</p>",
+      "returnValue": "D"
+     }
+    ],
+    "answer": "C",
+    "mark": 1.0
+   }
+  ]
+ }
+]

@@ -1,0 +1,157 @@
+# JUPEB August 2026 week with the real papers: SINGLE format, one paper per
+# session. Set JUPEB_MATERIALS to the "AUGUST 2026 MAIN EXAM" folder.
+#
+# Each JUPEB exam day maps to a real day, 10-minute papers every 15 minutes.
+# The run waits for each start time, so keep it running until the last day.
+#
+# Mathematics is generated: ECS rejects the real maths DOCX papers because
+# Word equations are not supported by the question import yet.
+name: JUPEB 2026 main exam week
+timezone: Africa/Lagos
+
+ecs:
+  url: http://localhost:3003/api
+  email: ${ECS_EMAIL}
+  password: ${ECS_PASSWORD}
+
+eds:
+  - url: http://localhost:3002
+
+exam:
+  name: JUPEB 2026 Main Examination
+  format: SINGLE
+  deliveryMethod: WEB_CBT
+  durationMinutes: 10
+  timeTrapMinutes: 60
+  sessions:
+    - { name: "03-08 Accounting", date: 2026-12-11, start: "22:00", papers: [ACC] }
+    - { name: "03-08 Agricultural Science", date: 2026-12-11, start: "22:15", papers: [AGR] }
+    - { name: "03-08 Economics", date: 2026-12-11, start: "22:30", papers: [ECO] }
+    - { name: "03-08 Igbo", date: 2026-12-11, start: "22:45", papers: [IGB] }
+    - { name: "03-08 Music", date: 2026-12-11, start: "23:00", papers: [MUS] }
+    - { name: "03-08 Yoruba", date: 2026-12-11, start: "23:15", papers: [YOR] }
+    - { name: "04-08 Government", date: 2026-12-12, start: "09:00", papers: [GOV] }
+    - { name: "04-08 History", date: 2026-12-12, start: "09:15", papers: [HIS] }
+    - { name: "04-08 Physics", date: 2026-12-12, start: "09:30", papers: [PHY] }
+    - { name: "05-08 Business Studies", date: 2026-12-13, start: "09:00", papers: [BUS] }
+    - { name: "05-08 Chemistry", date: 2026-12-13, start: "09:15", papers: [CHE] }
+    - { name: "05-08 Literature in English", date: 2026-12-13, start: "09:30", papers: [LIT] }
+    - { name: "06-08 Biology", date: 2026-12-14, start: "09:00", papers: [BIO] }
+    - { name: "06-08 Christian Religious Studies", date: 2026-12-14, start: "09:15", papers: [CRS] }
+    - { name: "06-08 French", date: 2026-12-14, start: "09:30", papers: [FRE] }
+    - { name: "06-08 Geography", date: 2026-12-14, start: "09:45", papers: [GEO] }
+    - { name: "06-08 Islamic Studies", date: 2026-12-14, start: "10:00", papers: [ISS] }
+    - { name: "06-08 Visual Arts", date: 2026-12-14, start: "10:15", papers: [VIS] }
+    - { name: "06-08 Mathematics for Business", date: 2026-12-14, start: "10:30", papers: [MTB] }
+    - { name: "06-08 Mathematics for Science", date: 2026-12-14, start: "10:45", papers: [MTS] }
+  papers:
+    - code: ACC
+      name: Accounting
+      questionFile: "${JUPEB_MATERIALS}/03-08-26/ACCOUNTING/ACCOUNTING(MCQ)SET5_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/03-08-26/ACCOUNTING/ACCOUNTING(MCQ)SET5_used.csv"
+    - code: AGR
+      name: Agricultural Science
+      questionFile: "${JUPEB_MATERIALS}/03-08-26/AGRIC SCIENCE/Agric 2022 (MCQ)Set 5_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/03-08-26/AGRIC SCIENCE/Agric 2022 (MCQ)Set 5_used.csv"
+    - code: ECO
+      name: Economics
+      questionFile: "${JUPEB_MATERIALS}/03-08-26/ECONOMICS/Economics MCQ SET 5, 2022_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/03-08-26/ECONOMICS/Economics MCQ SET 5, 2022_used.csv"
+    - code: IGB
+      name: Igbo
+      questionFile: "${JUPEB_MATERIALS}/03-08-26/IGBO/2025 IGBO MCQ SET 1_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/03-08-26/IGBO/2025 IGBO MCQ SET 1_used.csv"
+    - code: MUS
+      name: Music
+      questionFile: "${JUPEB_MATERIALS}/03-08-26/MUSIC/MUSIC_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/03-08-26/MUSIC/MUSIC_C1_Answers_used.csv"
+    - code: YOR
+      name: Yoruba
+      questionFile: "${JUPEB_MATERIALS}/03-08-26/YORUBA/YORUBA_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/03-08-26/YORUBA/YORUBA_C1_Answers_used.csv"
+    - code: GOV
+      name: Government
+      questionFile: "${JUPEB_MATERIALS}/04-08-26/GOVERNMENT/GOVERNMENT_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/04-08-26/GOVERNMENT/GOVERNMENT_C1_Answers_used.csv"
+    - code: HIS
+      name: History
+      questionFile: "${JUPEB_MATERIALS}/04-08-26/HISTORY/HISTORY_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/04-08-26/HISTORY/HISTORY_C1_Answers_used.csv"
+    - code: PHY
+      name: Physics
+      questionFile: "${JUPEB_MATERIALS}/04-08-26/PHYSICS/PHYSICS_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/04-08-26/PHYSICS/PHYSICS_C1_Answers_used.csv"
+    - code: BUS
+      name: Business Studies
+      questionFile: "${JUPEB_MATERIALS}/05-08-26/BUSINESS STUDIES/BUSINESS STUDIES_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/05-08-26/BUSINESS STUDIES/BUSINESS STUDIES_C1_Answers_used.csv"
+    - code: CHE
+      name: Chemistry
+      questionFile: "${JUPEB_MATERIALS}/05-08-26/CHEMISTRY/CHEMISTRY_C3_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/05-08-26/CHEMISTRY/CHEMISTRY_C3_Answers_used.csv"
+    - code: LIT
+      name: Literature in English
+      questionFile: "${JUPEB_MATERIALS}/05-08-26/LITERATURE/LITERATURE IN ENGLISH_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/05-08-26/LITERATURE/LITERATURE IN ENGLISH_C1_Answers_used.csv"
+    - code: BIO
+      name: Biology
+      questionFile: "${JUPEB_MATERIALS}/06-08-26/BIOLOGY/BIOLOGY_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/06-08-26/BIOLOGY/BIOLOGY_C1_Answers_used.csv"
+    - code: CRS
+      name: Christian Religious Studies
+      questionFile: "${JUPEB_MATERIALS}/06-08-26/CRS/CHRISTIAN RELIGIOUS STUDIES_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/06-08-26/CRS/CHRISTIAN RELIGIOUS STUDIES_C1_Answers_used.csv"
+    - code: FRE
+      name: French
+      questionFile: "${JUPEB_MATERIALS}/06-08-26/FRENCH/FRENCH_C2_Questions.docx"
+      answerFile: "${JUPEB_MATERIALS}/06-08-26/FRENCH/FRENCH_C2_Answers.csv"
+    - code: GEO
+      name: Geography
+      questionFile: "${JUPEB_MATERIALS}/06-08-26/GEOGRAPHY/Geograpghy 2022 MCQ SET 6 USED FOR 2026 CBT EXAM_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/06-08-26/GEOGRAPHY/Geography 2022 MCQ SET 6 KEYS USED FOR 2026 CBT EXAM_used.csv"
+    - code: ISS
+      name: Islamic Studies
+      questionFile: "${JUPEB_MATERIALS}/06-08-26/ISLAMIC STUDIES/ISLAMIC STUDIES_C2_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/06-08-26/ISLAMIC STUDIES/ISLAMIC STUDIES_C2_Answers_used.csv"
+    - code: VIS
+      name: Visual Arts
+      questionFile: "${JUPEB_MATERIALS}/06-08-26/VISUAL ARTS/2023 VIisual Arts MCQ Set 1_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/06-08-26/VISUAL ARTS/2023 VIisual Arts MCQ Set 1_used.csv"
+    - { code: MTB, name: Mathematics for Business, style: maths, generate: { MCQ: 50 } }
+    - { code: MTS, name: Mathematics for Science, style: maths, generate: { MCQ: 50 } }
+
+centres:
+  generate: 10
+
+candidates:
+  perCentre: 250
+  combinations:
+    - { papers: [PHY, CHE, BIO, MTS], share: 0.25 }
+    - { papers: [PHY, CHE, MTS, GEO], share: 0.10 }
+    - { papers: [ACC, ECO, BUS, MTB], share: 0.20 }
+    - { papers: [GOV, HIS, CRS, LIT], share: 0.15 }
+    - { papers: [GOV, ECO, GEO, ISS], share: 0.10 }
+    - { papers: [YOR, IGB, FRE, LIT], share: 0.08 }
+    - { papers: [AGR, BIO, CHE, GEO], share: 0.07 }
+    - { papers: [MUS, VIS, LIT, CRS], share: 0.05 }
+
+behaviour:
+  paceMinutes: 6
+  stillWritingHoldSeconds: 30
+  mix:
+    absent: 0.04
+    rescheduled: 0.02
+    late: 0.10
+    disconnect: 0.08
+    computer-swap: 0.03
+    relogin: 0.03
+    malpractice: 0.02
+    infraction: 0.03
+    still-writing: 0.05
+
+thresholds:
+  maxErrorRate: 0.01
+  p95Ms:
+    eds.candidate.login: 1500
+    eds.candidate.start: 1500
+    ws.answer.save: 1000

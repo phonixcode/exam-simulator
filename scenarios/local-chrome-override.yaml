@@ -1,0 +1,55 @@
+# Live Secure Browser exam on the local Docker stack (workshop/docker), short
+# enough to watch in ECS monitoring, with both Chrome override flows.
+name: Local Chrome override exam
+timezone: Africa/Lagos
+
+ecs:
+  url: http://localhost:3003/api
+  email: ${ECS_EMAIL}
+  password: ${ECS_PASSWORD}
+
+eds:
+  - url: http://localhost:3002
+
+exam:
+  name: Chrome override live exam
+  format: COMBINED
+  deliveryMethod: SECURE_BROWSER_CBT
+  durationMinutes: 20
+  startLeadMinutes: 3
+  timeTrapMinutes: 60
+  papers:
+    - { code: GOV, name: Government, generate: { MCQ: 25, TRUE_FALSE: 5 } }
+    - { code: ECO, name: Economics, generate: { MCQ: 25, MULTIPLE_RESPONSE: 5 } }
+    - { code: BIO, name: Biology, generate: { MCQ: 25, FILL_IN_THE_BLANK: 5 } }
+
+centres:
+  generate: 3
+
+candidates:
+  perCentre: 25
+  combinations:
+    - { papers: [GOV, ECO], share: 0.6 }
+    - { papers: [BIO, GOV], share: 0.4 }
+
+behaviour:
+  paceMinutes: 15
+  disconnectGraceSeconds: 15
+  stillWritingHoldSeconds: 60
+  mix:
+    chrome: 0.08
+    browser-crash: 0.08
+    absent: 0.12
+    late: 0.08
+    disconnect: 0.08
+    computer-swap: 0.04
+    relogin: 0.04
+    malpractice: 0.04
+    infraction: 0.04
+    still-writing: 0.04
+
+thresholds:
+  maxErrorRate: 0.02
+  p95Ms:
+    eds.candidate.login: 1500
+    ws.answer.save: 1000

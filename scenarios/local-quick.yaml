@@ -1,0 +1,42 @@
+# Quick smoke run against the local Docker stack (workshop/docker):
+# one COMBINED session where each candidate sees only their own papers.
+name: Local quick exam day
+timezone: Africa/Lagos
+
+ecs:
+  url: http://localhost:3003/api
+  email: ${ECS_EMAIL}
+  password: ${ECS_PASSWORD}
+
+eds:
+  - url: http://localhost:3002
+
+exam:
+  name: Simulated exam
+  format: COMBINED
+  deliveryMethod: WEB_CBT
+  durationMinutes: 30
+  timeTrapMinutes: 60
+  papers:
+    - { code: GOV, name: Government, generate: { MCQ: 20 } }
+    - { code: HIS, name: History, generate: { MCQ: 20 } }
+    - { code: PHY, name: Physics, generate: { MCQ: 20 } }
+
+centres:
+  generate: 3
+
+candidates:
+  perCentre: 30
+  combinations:
+    - { papers: [GOV, HIS], share: 0.6 }
+    - { papers: [PHY, GOV], share: 0.4 }
+
+behaviour:
+  paceMinutes: 4
+  stillWritingHoldSeconds: 30
+
+thresholds:
+  maxErrorRate: 0.01
+  p95Ms:
+    eds.candidate.login: 1500
+    ws.answer.save: 1000

@@ -1,0 +1,33 @@
+# Every question type EDS can grade, plus essays, in one session.
+name: Local question types
+timezone: Africa/Lagos
+
+ecs:
+  url: http://localhost:3003/api
+  email: ${ECS_EMAIL}
+  password: ${ECS_PASSWORD}
+
+eds:
+  - url: http://localhost:3002
+
+exam:
+  name: Simulated question types
+  durationMinutes: 20
+  papers:
+    - code: BIO
+      name: Biology
+      generate: { MCQ: 10, TRUE_FALSE: 4, MULTIPLE_RESPONSE: 4, FILL_IN_THE_BLANK: 3, MATCHING: 3, DRAG_AND_DROP: 3, ESSAY: 2 }
+    - code: MTH
+      name: Mathematics
+      style: maths
+      generate: { MCQ: 15, FILL_IN_THE_BLANK: 5 }
+
+centres:
+  generate: 1
+
+candidates:
+  perCentre: 20
+
+behaviour:
+  paceMinutes: 3
+  stillWritingHoldSeconds: 20
