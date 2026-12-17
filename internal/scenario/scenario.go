@@ -17,6 +17,7 @@ import (
 
 type Scenario struct {
 	Name       string      `yaml:"name"`
+	Mode       string      `yaml:"mode"`
 	Timezone   string      `yaml:"timezone"`
 	OutputDir  string      `yaml:"outputDir"`
 	ECS        ECS         `yaml:"ecs"`
@@ -26,6 +27,7 @@ type Scenario struct {
 	Candidates Candidates  `yaml:"candidates"`
 	Behaviour  Behaviour   `yaml:"behaviour"`
 	Thresholds Thresholds  `yaml:"thresholds"`
+	Upload     Upload      `yaml:"upload"`
 
 	Dir      string         `yaml:"-"`
 	Location *time.Location `yaml:"-"`
@@ -124,6 +126,13 @@ type Behaviour struct {
 	Mix                     map[string]float64 `yaml:"mix"`
 }
 
+type Upload struct {
+	SpreadMinutes       float64 `yaml:"spreadMinutes"`
+	Concurrency         int     `yaml:"concurrency"`
+	PartSize            int     `yaml:"partSize"`
+	GradeTimeoutMinutes int     `yaml:"gradeTimeoutMinutes"`
+}
+
 type Thresholds struct {
 	MaxErrorRate float64        `yaml:"maxErrorRate"`
 	P95Ms        map[string]int `yaml:"p95Ms"`
@@ -152,6 +161,11 @@ var defaultMix = map[string]float64{
 }
 
 var deliveryMethods = []string{"WEB_CBT", "SECURE_BROWSER_CBT", "OFFLINE_CBT"}
+
+const (
+	ModeExam   = "exam"
+	ModeUpload = "upload"
+)
 
 const (
 	FormatSingle   = "SINGLE"
@@ -203,6 +217,9 @@ func Load(path string) (*Scenario, error) {
 func (s *Scenario) applyDefaults() {
 	if s.Name == "" {
 		s.Name = "Simulated exam"
+	}
+	if s.Mode == "" {
+		s.Mode = ModeExam
 	}
 	if s.Timezone == "" {
 		s.Timezone = "Africa/Lagos"
@@ -289,6 +306,12 @@ func (s *Scenario) applyDefaults() {
 	if s.Thresholds.MaxErrorRate == 0 {
 		s.Thresholds.MaxErrorRate = 0.01
 	}
+	if s.Upload.PartSize == 0 {
+		s.Upload.PartSize = 50
+	}
+	if s.Upload.GradeTimeoutMinutes == 0 {
+		s.Upload.GradeTimeoutMinutes = 120
+	}
 }
 
 func (s *Scenario) validate() error {
@@ -307,8 +330,19 @@ func (s *Scenario) validate() error {
 	if s.ECS.Email == "" || s.ECS.Password == "" {
 		add("ecs.email and ecs.password are required")
 	}
-	if len(s.EDS) == 0 {
+	if s.Mode != ModeExam && s.Mode != ModeUpload {
+		add("mode must be %s or %s", ModeExam, ModeUpload)
+	}
+	if s.Mode == ModeExam && len(s.EDS) == 0 {
 		add("eds: list at least one EDS server")
+	}
+	if s.Mode == ModeUpload {
+		if s.Timed() {
+			add("mode upload runs today: leave out the sessions' date and start")
+		}
+		if s.Upload.SpreadMinutes < 0 || s.Upload.Concurrency < 0 || s.Upload.PartSize < 1 || s.Upload.GradeTimeoutMinutes < 1 {
+			add("upload: spreadMinutes and concurrency must not be negative; partSize and gradeTimeoutMinutes must be at least 1")
+		}
 	}
 	catchAll := 0
 	for i, server := range s.EDS {
@@ -388,7 +422,7 @@ func (s *Scenario) validate() error {
 		}
 	}
 	for _, code := range s.CentreCodes("X") {
-		if s.EDSFor(code) == "" {
+		if s.Mode == ModeExam && s.EDSFor(code) == "" {
 			add("centre %s has no EDS server (list it under eds[].centres or leave one server's centres empty)", code)
 		}
 	}

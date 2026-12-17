@@ -36,6 +36,7 @@ type Runner struct {
 	centres        []*centreRun
 	sessions       []*sessionRun
 	correct        map[string]bool
+	load           *loadRun
 }
 
 type centreRun struct {
@@ -100,6 +101,16 @@ func (r *Runner) Run(ctx context.Context) (*results.Result, error) {
 		{"Set up exam in ECS", r.setupExam},
 		{"Load answer keys", r.loadAnswerKeys},
 	})
+	if r.scenario.Mode == scenario.ModeUpload {
+		if failure == nil {
+			failure = r.runPhases(ctx, []phase{
+				{"Download centre packages from ECS", r.downloadPackages},
+				{"Upload to ECS and wait for grading", r.uploadAndGrade},
+			})
+		}
+		r.closeOut(failure)
+		return r.result, r.writeOutputs()
+	}
 	downloaded := ""
 	for _, session := range r.sessions {
 		if failure != nil {

@@ -53,6 +53,7 @@ type pair struct {
 func Render(result *results.Result) ([]byte, error) {
 	page, err := template.New("report").Funcs(template.FuncMap{
 		"seconds": formatSeconds,
+		"kb":      func(value int) string { return fmt.Sprintf("%.0f", float64(value)/1024) },
 		"ms":      func(value float64) string { return fmt.Sprintf("%.0f", value) },
 		"percent": func(value float64) string { return fmt.Sprintf("%.2f%%", value*100) },
 		"deref": func(value *int) string {

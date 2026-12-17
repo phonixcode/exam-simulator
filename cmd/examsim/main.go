@@ -28,6 +28,9 @@ run        Sets up the exam in ECS, downloads it to EDS, sits every candidate,
            result.json and report.html to the scenario's outputDir.
            Servers other than localhost need --confirm-remote, because the run
            creates real exams, centres and candidates there.
+           With mode: upload it skips EDS: it builds each centre's finished
+           results from the ECS download, uploads them as EDS does and times
+           ECS until every package is graded.
 validate   Checks the scenario file and prints what a run would do.
 
 Exit codes: 0 passed, 1 a check or phase failed, 2 the scenario or command is wrong.
@@ -119,6 +122,17 @@ func validate(args []string) int {
 	centres := s.CentreCodes("XXXX")
 	fmt.Printf("Scenario:   %s\n", s.Name)
 	fmt.Printf("ECS:        %s (as %s)\n", s.ECS.URL, s.ECS.Email)
+	if s.Mode == scenario.ModeUpload {
+		pattern := "all centres at once"
+		if s.Upload.SpreadMinutes > 0 {
+			pattern = fmt.Sprintf("spread over %.0f min", s.Upload.SpreadMinutes)
+		}
+		concurrency := "no limit"
+		if s.Upload.Concurrency > 0 {
+			concurrency = fmt.Sprint(s.Upload.Concurrency)
+		}
+		fmt.Printf("Mode:       upload only (no EDS), %s, centres uploading at once: %s, %d candidates per part\n", pattern, concurrency, s.Upload.PartSize)
+	}
 	for _, server := range s.EDS {
 		listed := "every other centre"
 		if len(server.Centres) > 0 {

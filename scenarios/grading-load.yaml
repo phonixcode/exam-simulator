@@ -1,0 +1,50 @@
+# Grading load test: no EDS. Builds every centre's finished results from the
+# ECS download, uploads them the way EDS does, and times ECS until all are graded.
+#   CENTRES=20 SPREAD_MINUTES=0 ./examsim run scenarios/grading-load.yaml
+# Ramp CENTRES 20 → 50 → 100 → 200 (250 candidates each); SPREAD_MINUTES 0 is a burst.
+name: Grading load
+mode: upload
+timezone: Africa/Lagos
+
+ecs:
+  url: ${ECS_URL}
+  email: ${ECS_EMAIL}
+  password: ${ECS_PASSWORD}
+
+exam:
+  name: Grading load test
+  format: COMBINED
+  deliveryMethod: WEB_CBT
+  durationMinutes: 60
+  startLeadMinutes: 5
+  papers:
+    - { code: GOV, name: Government, generate: { MCQ: 50 } }
+    - { code: ECO, name: Economics, generate: { MCQ: 50 } }
+    - { code: PHY, name: Physics, generate: { MCQ: 50 } }
+    - { code: CHE, name: Chemistry, generate: { MCQ: 50 } }
+    - { code: MTS, name: Mathematics, style: maths, generate: { MCQ: 50 } }
+
+centres:
+  generate: ${CENTRES}
+
+candidates:
+  perCentre: 250
+  combinations:
+    - { papers: [GOV, ECO, MTS], share: 0.4 }
+    - { papers: [PHY, CHE, MTS], share: 0.4 }
+    - { papers: [ECO, PHY, CHE], share: 0.2 }
+
+behaviour:
+  mix:
+    absent: 0.04
+
+upload:
+  spreadMinutes: ${SPREAD_MINUTES}
+  concurrency: 0
+  partSize: 50
+  gradeTimeoutMinutes: 120
+
+thresholds:
+  maxErrorRate: 0.01
+  p95Ms:
+    ecs.upload.part: 5000

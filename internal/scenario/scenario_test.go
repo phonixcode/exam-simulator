@@ -149,3 +149,27 @@ func TestTimedSessionsMustNotOverlap(t *testing.T) {
 		t.Fatalf("got %v", err)
 	}
 }
+
+func TestUploadModeNeedsNoEDSAndRunsToday(t *testing.T) {
+	t.Setenv("SIM_TEST_PASSWORD", "x")
+	upload := `
+mode: upload
+ecs: { url: http://localhost:3003/api, email: a@b.c, password: ${SIM_TEST_PASSWORD} }
+exam: { papers: [{ code: GOV, name: Government }] }
+centres: { generate: 2 }
+`
+	s, err := Load(write(t, upload))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s.Upload.PartSize != 50 || s.Upload.GradeTimeoutMinutes != 120 {
+		t.Fatalf("upload defaults not applied: %+v", s.Upload)
+	}
+	dated := strings.Replace(upload, "papers: [{ code: GOV, name: Government }] }", "papers: [{ code: GOV, name: Government }], sessions: [{ name: S1, date: 2099-01-01, start: '09:00', papers: [GOV] }] }", 1)
+	if _, err := Load(write(t, dated)); err == nil || !strings.Contains(err.Error(), "runs today") {
+		t.Fatalf("got %v", err)
+	}
+	if _, err := Load(write(t, strings.Replace(upload, "mode: upload", "mode: teleport", 1))); err == nil || !strings.Contains(err.Error(), "mode must be") {
+		t.Fatalf("got %v", err)
+	}
+}

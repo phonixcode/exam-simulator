@@ -29,6 +29,42 @@ type Result struct {
 	Files         map[string]string `json:"files"`
 	StopReason    string            `json:"stopReason,omitempty"`
 	AnswerOptions int               `json:"correctOptionsLoaded"`
+	Uploads       *UploadLoad       `json:"uploads,omitempty"`
+}
+
+type UploadLoad struct {
+	Mode            string          `json:"mode"`
+	Centres         int             `json:"centres"`
+	Candidates      int             `json:"candidates"`
+	Concurrency     int             `json:"concurrency"`
+	PartSize        int             `json:"partSize"`
+	FirstUploadAt   float64         `json:"firstUploadAt"`
+	LastUploadedAt  float64         `json:"lastUploadedAt"`
+	LastGradedAt    float64         `json:"lastGradedAt"`
+	DrainSeconds    float64         `json:"drainSeconds"`
+	GradeP50Seconds float64         `json:"gradeP50Seconds"`
+	GradeP95Seconds float64         `json:"gradeP95Seconds"`
+	GradeMaxSeconds float64         `json:"gradeMaxSeconds"`
+	Packages        []PackageResult `json:"packages"`
+}
+
+type PackageResult struct {
+	Centre        string  `json:"centre"`
+	Session       string  `json:"session"`
+	Candidates    int     `json:"candidates"`
+	Absent        int     `json:"absent"`
+	Parts         int     `json:"parts"`
+	Bytes         int     `json:"bytes"`
+	StartedAt     float64 `json:"startedAt"`
+	UploadSeconds float64 `json:"uploadSeconds"`
+	IngestSeconds float64 `json:"ingestSeconds"`
+	GradeSeconds  float64 `json:"gradeSeconds"`
+	UploadStatus  string  `json:"uploadStatus"`
+	GradingStatus string  `json:"gradingStatus"`
+	Accepted      int     `json:"accepted"`
+	Rejected      int     `json:"rejected"`
+	Graded        int     `json:"graded"`
+	Error         string  `json:"error,omitempty"`
 }
 
 type Phase struct {

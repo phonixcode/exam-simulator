@@ -56,6 +56,7 @@ Example scenarios:
 | `local-question-types.yaml` | Every gradable question type, essays, and a maths-style paper |
 | `jupeb-week.yaml` | The JUPEB August 2026 week with the real DOCX/CSV papers |
 | `local-chrome-override.yaml` | A 20-minute Secure Browser exam starting in 3 minutes, with both Chrome override flows |
+| `grading-load.yaml` | Upload mode: no EDS, times how long ECS takes to ingest and grade many centres' uploads |
 
 Press Ctrl+C once to stop early; the report is still written. Press it again to
 quit at once.
@@ -226,6 +227,42 @@ maths in the maths style instead.
 Each candidate gets a behaviour for each session separately. They answer option
 questions correctly with a probability set by an "ability" score, using the real
 answer keys, so grading and score reports look realistic.
+
+## Upload mode (grading load)
+
+`mode: upload` tests ECS on its own: how fast it ingests and grades results when
+many centres upload at once. No EDS server or candidate traffic is involved, so
+a laptop can stand in for hundreds of centres.
+
+1. Sets up the exam in ECS as usual (it runs today; sessions take no date).
+2. Downloads each centre's package from ECS with the centre's code and
+   password, as EDS does.
+3. Builds each centre's finished results from it: every present candidate
+   SUBMITTED, with MCQ answers chosen from the real option ids (right or wrong
+   by the candidate's ability). `behaviour.mix.absent` sets who is absent.
+   Only questions with options are answered, so use MCQ papers.
+4. Uploads them with EDS's protocol: register the revision, then send the
+   gzipped parts one after another.
+5. Polls each package's upload status every 5 seconds until its grading run
+   ends, and reports upload, ingest and grading times per package.
+
+```yaml
+mode: upload
+upload:
+  spreadMinutes: 0        # 0: every centre starts at once; 30: start times spread over 30 minutes
+  concurrency: 0          # most centres uploading at a time; 0: no limit
+  partSize: 50            # candidates per part (EDS's ECS_SYNC_CHUNK_SIZE)
+  gradeTimeoutMinutes: 120
+```
+
+```bash
+export ECS_URL=http://localhost:3003/api ECS_EMAIL=admin@local.test ECS_PASSWORD='Admin123!'
+CENTRES=20 SPREAD_MINUTES=0 ./examsim run scenarios/grading-load.yaml
+```
+
+Ramp `CENTRES` 20 → 50 → 100 → 200 (250 candidates each; 200 is 50,000), and
+run each step as a burst and spread. Watch the ECS side as well: grading
+worker logs, Postgres connections and CPU.
 
 ## Report
 

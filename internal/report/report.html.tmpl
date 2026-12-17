@@ -68,6 +68,21 @@
   </table>
 </section>
 
+{{with .Uploads}}
+<section>
+  <h2>Upload and grading</h2>
+  <p class="sub">{{.Centres}} centres · {{.Candidates}} candidates · {{.Mode}} · up to {{.Concurrency}} centres uploading at once · {{.PartSize}} candidates per part</p>
+  <table>
+    <tr><th>Uploads ran</th><th>Last package graded</th><th>Grading after the last upload</th><th class="num">Upload → graded p50</th><th class="num">p95</th><th class="num">Max</th></tr>
+    <tr><td>{{seconds .FirstUploadAt}}–{{seconds .LastUploadedAt}}</td><td>{{seconds .LastGradedAt}}</td><td>{{seconds .DrainSeconds}}</td><td class="num">{{seconds .GradeP50Seconds}}</td><td class="num">{{seconds .GradeP95Seconds}}</td><td class="num">{{seconds .GradeMaxSeconds}}</td></tr>
+  </table>
+  <table>
+    <tr><th>Centre</th><th>Session</th><th class="num">Candidates</th><th class="num">Parts</th><th class="num">KB</th><th class="num">Started</th><th class="num">Upload</th><th class="num">Ingested</th><th class="num">Graded</th><th>Upload</th><th>Grading</th><th class="num">Accepted</th><th class="num">Rejected</th><th class="num">Graded</th></tr>
+    {{range .Packages}}<tr><td>{{.Centre}}</td><td>{{.Session}}</td><td class="num">{{.Candidates}}</td><td class="num">{{.Parts}}</td><td class="num">{{kb .Bytes}}</td><td class="num">{{seconds .StartedAt}}</td><td class="num">{{seconds .UploadSeconds}}</td><td class="num">{{seconds .IngestSeconds}}</td><td class="num">{{seconds .GradeSeconds}}</td><td>{{.UploadStatus}}</td><td>{{.GradingStatus}}{{if .Error}}<div class="no">{{.Error}}</div>{{end}}</td><td class="num">{{.Accepted}}</td><td class="num">{{.Rejected}}</td><td class="num">{{.Graded}}</td></tr>{{end}}
+  </table>
+</section>
+{{end}}
+
 <section>
   <h2>Sessions</h2>
   <table>

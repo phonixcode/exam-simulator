@@ -101,22 +101,12 @@ func (r *Runner) setupExam(ctx context.Context) error {
 		return err
 	}
 	roster := r.buildRoster()
-	csv := sim.RosterCSV(roster)
-	if path, err := r.writeFile("candidates.csv", csv); err == nil {
+	if path, err := r.writeFile("candidates.csv", sim.RosterCSV(roster)); err == nil {
 		r.result.Files["candidates"] = path
 	}
-	imported, err := r.ecs.ImportCandidates(ctx, csv)
-	if err != nil {
-		return fmt.Errorf("import candidates: %w", err)
+	if err := r.importRoster(ctx, roster); err != nil {
+		return err
 	}
-	if imported.Failed > 0 {
-		first := ""
-		if len(imported.Failures) > 0 {
-			first = fmt.Sprintf(" (row %d: %s)", imported.Failures[0].Row, imported.Failures[0].Message)
-		}
-		return fmt.Errorf("candidate import: %d of %d rows failed%s", imported.Failed, imported.Total, first)
-	}
-	r.logf("   %d candidate sittings imported", imported.Imported)
 	r.planCandidates(roster)
 
 	if err := r.ecs.Publish(ctx, examID); err != nil {
@@ -127,6 +117,41 @@ func (r *Runner) setupExam(ctx context.Context) error {
 		return err
 	}
 	return r.saveCredentials()
+}
+
+const importBatchRows = 5000
+
+func (r *Runner) importRoster(ctx context.Context, roster []sim.Candidate) error {
+	byCentre := map[string][]sim.Candidate{}
+	for _, row := range roster {
+		byCentre[row.CentreCode] = append(byCentre[row.CentreCode], row)
+	}
+	imported := 0
+	var batch []sim.Candidate
+	for i, centre := range r.centres {
+		batch = append(batch, byCentre[centre.code]...)
+		if len(batch) < importBatchRows && i < len(r.centres)-1 {
+			continue
+		}
+		result, err := r.ecs.ImportCandidates(ctx, sim.RosterCSV(batch))
+		if err != nil {
+			return fmt.Errorf("import candidates: %w", err)
+		}
+		if result.Failed > 0 {
+			first := ""
+			if len(result.Failures) > 0 {
+				first = fmt.Sprintf(" (row %d: %s)", result.Failures[0].Row, result.Failures[0].Message)
+			}
+			return fmt.Errorf("candidate import: %d of %d rows failed%s", result.Failed, result.Total, first)
+		}
+		imported += result.Imported
+		if len(roster) > importBatchRows {
+			r.logf("   %d of %d candidate sittings imported", imported, len(roster))
+		}
+		batch = nil
+	}
+	r.logf("   %d candidate sittings imported", imported)
+	return nil
 }
 
 func (r *Runner) allowChromeBeforeExam(ctx context.Context) error {
