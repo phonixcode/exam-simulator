@@ -1,0 +1,93 @@
+# Full-size Secure Browser exam day on the local Docker stack (workshop/docker):
+# 4 centres of 250, real JUPEB papers, every admin and candidate behaviour.
+# Set JUPEB_MATERIALS to the "AUGUST 2026 MAIN EXAM" folder.
+name: Local real exam day
+timezone: Africa/Lagos
+
+ecs:
+  url: http://localhost:3003/api
+  email: ${ECS_EMAIL}
+  password: ${ECS_PASSWORD}
+
+eds:
+  - url: http://localhost:3002
+
+exam:
+  name: JUPEB Main Examination
+  format: COMBINED
+  deliveryMethod: SECURE_BROWSER_CBT
+  durationMinutes: 30
+  startLeadMinutes: 5
+  timeTrapMinutes: 60
+  sessions:
+    - { name: Arts and Social Sciences, papers: [GOV, ECO, HIS, LIT, CRS] }
+    - { name: Sciences, papers: [PHY, CHE, BIO, MTS] }
+  papers:
+    - code: GOV
+      name: Government
+      questionFile: "${JUPEB_MATERIALS}/04-08-26/GOVERNMENT/GOVERNMENT_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/04-08-26/GOVERNMENT/GOVERNMENT_C1_Answers_used.csv"
+    - code: ECO
+      name: Economics
+      questionFile: "${JUPEB_MATERIALS}/03-08-26/ECONOMICS/Economics MCQ SET 5, 2022_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/03-08-26/ECONOMICS/Economics MCQ SET 5, 2022_used.csv"
+    - code: HIS
+      name: History
+      questionFile: "${JUPEB_MATERIALS}/04-08-26/HISTORY/HISTORY_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/04-08-26/HISTORY/HISTORY_C1_Answers_used.csv"
+    - code: LIT
+      name: Literature in English
+      questionFile: "${JUPEB_MATERIALS}/05-08-26/LITERATURE/LITERATURE IN ENGLISH_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/05-08-26/LITERATURE/LITERATURE IN ENGLISH_C1_Answers_used.csv"
+    - code: CRS
+      name: Christian Religious Studies
+      questionFile: "${JUPEB_MATERIALS}/06-08-26/CRS/CHRISTIAN RELIGIOUS STUDIES_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/06-08-26/CRS/CHRISTIAN RELIGIOUS STUDIES_C1_Answers_used.csv"
+    - code: PHY
+      name: Physics
+      questionFile: "${JUPEB_MATERIALS}/04-08-26/PHYSICS/PHYSICS_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/04-08-26/PHYSICS/PHYSICS_C1_Answers_used.csv"
+    - code: CHE
+      name: Chemistry
+      questionFile: "${JUPEB_MATERIALS}/05-08-26/CHEMISTRY/CHEMISTRY_C3_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/05-08-26/CHEMISTRY/CHEMISTRY_C3_Answers_used.csv"
+    - code: BIO
+      name: Biology
+      questionFile: "${JUPEB_MATERIALS}/06-08-26/BIOLOGY/BIOLOGY_C1_Questions_used.docx"
+      answerFile: "${JUPEB_MATERIALS}/06-08-26/BIOLOGY/BIOLOGY_C1_Answers_used.csv"
+    - { code: MTS, name: Mathematics for Science, style: maths, generate: { MCQ: 50 } }
+
+centres:
+  generate: 4
+
+candidates:
+  perCentre: 250
+  combinations:
+    - { papers: [GOV, ECO, HIS], share: 0.25 }
+    - { papers: [LIT, CRS, GOV], share: 0.15 }
+    - { papers: [PHY, CHE, MTS], share: 0.25 }
+    - { papers: [BIO, CHE, PHY], share: 0.20 }
+    - { papers: [ECO, GOV, MTS], share: 0.15 }
+
+behaviour:
+  paceMinutes: 25
+  disconnectGraceSeconds: 15
+  stillWritingHoldSeconds: 60
+  mix:
+    absent: 0.04
+    rescheduled: 0.02
+    late: 0.10
+    disconnect: 0.08
+    computer-swap: 0.03
+    relogin: 0.03
+    malpractice: 0.02
+    infraction: 0.03
+    still-writing: 0.05
+    chrome: 0.03
+    browser-crash: 0.03
+
+thresholds:
+  maxErrorRate: 0.02
+  p95Ms:
+    eds.candidate.login: 1500
+    ws.answer.save: 1000
