@@ -48,6 +48,8 @@ type CentreInput struct {
 	State       string `json:"state,omitempty"`
 	Address     string `json:"address,omitempty"`
 	Capacity    int    `json:"capacity,omitempty"`
+	AdminName   string `json:"adminName,omitempty"`
+	AdminPhone  string `json:"adminPhone,omitempty"`
 }
 
 type QuestionGroup struct {
@@ -277,6 +279,11 @@ func (c *Client) LinkCentre(ctx context.Context, input CentreInput) error {
 	return err
 }
 
+func (c *Client) SetCentreLGA(ctx context.Context, code, lga string) error {
+	_, err := c.api.JSON(ctx, "ecs.centres.update", http.MethodPatch, "/centres/"+url.PathEscape(code), map[string]string{"lga": lga}, nil)
+	return err
+}
+
 func (c *Client) GenerateCentrePassword(ctx context.Context, code string) (string, error) {
 	var out struct {
 		Password string `json:"password"`
@@ -381,6 +388,28 @@ func (c *Client) ExamOverview(ctx context.Context, examID string) (map[string]an
 	var overview map[string]any
 	_, err := c.api.JSON(ctx, "ecs.monitoring.overview", http.MethodGet, "/monitoring/exams/"+examID+"/overview", nil, &overview)
 	return overview, err
+}
+
+type ProctoringStatus struct {
+	ExpectedSessions int `json:"expectedSessions"`
+	UploadedSessions int `json:"uploadedSessions"`
+	Packages         struct {
+		Receiving int `json:"receiving"`
+		Received  int `json:"received"`
+		Extracted int `json:"extracted"`
+		Failed    int `json:"failed"`
+	} `json:"packages"`
+	Analysis struct {
+		Queued          int     `json:"queued"`
+		Running         int     `json:"running"`
+		LastCompletedAt *string `json:"lastCompletedAt"`
+	} `json:"analysis"`
+}
+
+func (c *Client) ProctoringStatus(ctx context.Context, examID string) (ProctoringStatus, error) {
+	var status ProctoringStatus
+	_, err := c.api.JSON(ctx, "ecs.proctoring.status", http.MethodGet, "/report-analysis/proctoring/analysis/status?examIds="+url.QueryEscape(examID), nil, &status)
+	return status, err
 }
 
 func randomID() string {

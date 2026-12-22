@@ -76,6 +76,25 @@ func TestChromeProfilesNeedSecureBrowserExam(t *testing.T) {
 	}
 }
 
+func TestProctoringDefaultsAndLimits(t *testing.T) {
+	t.Setenv("SIM_TEST_PASSWORD", "x")
+	proctored := strings.Replace(minimal, "exam: {", "exam: { proctoring: { enabled: true, suspiciousShare: 0.2 },", 1)
+	s, err := Load(write(t, proctored))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s.Exam.Proctoring.SnapshotSeconds != 60 {
+		t.Fatalf("snapshot interval %d", s.Exam.Proctoring.SnapshotSeconds)
+	}
+	bad := strings.Replace(minimal, "exam: {", "exam: { deliveryMethod: OFFLINE_CBT, proctoring: { enabled: true, snapshotSeconds: 30, suspiciousShare: 2 },", 1)
+	_, err = Load(write(t, bad))
+	for _, want := range []string{"needs exam.deliveryMethod", "snapshotSeconds must be", "suspiciousShare must be"} {
+		if err == nil || !strings.Contains(err.Error(), want) {
+			t.Fatalf("missing %q in %v", want, err)
+		}
+	}
+}
+
 func TestFlagsRemoteServers(t *testing.T) {
 	t.Setenv("SIM_TEST_PASSWORD", "x")
 	body := strings.Replace(minimal, "http://localhost:3003/api", "https://ecs.staging.example.com/api", 1)

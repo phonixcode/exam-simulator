@@ -36,19 +36,28 @@ type Environment struct {
 	ClientVersion   string
 	DisconnectGrace time.Duration
 	AllowChrome     func(ctx context.Context, registrationNumber string) error
+	Proctoring      bool
+	SuspiciousShare float64
 }
 
 type sitting struct {
-	env       *Environment
-	centre    *Centre
-	plan      Plan
-	random    *rand.Rand
-	candidate *eds.Candidate
-	socket    *eds.ExamSocket
+	env        *Environment
+	centre     *Centre
+	plan       Plan
+	random     *rand.Rand
+	odd        *rand.Rand
+	candidate  *eds.Candidate
+	proctor    *proctor
+	suspicious string
+	socket     *eds.ExamSocket
 }
 
 func Sit(ctx context.Context, env *Environment, centre *Centre, plan Plan) (*eds.ExamSocket, error) {
-	s := &sitting{env: env, centre: centre, plan: plan, random: rand.New(rand.NewPCG(plan.Seed, uint64(plan.Seat)))}
+	s := &sitting{
+		env: env, centre: centre, plan: plan,
+		random: rand.New(rand.NewPCG(plan.Seed, uint64(plan.Seat))),
+		odd:    rand.New(rand.NewPCG(plan.Seed+1, uint64(plan.Seat))),
+	}
 	env.Board.Enter(StateWaiting)
 	state := StateWaiting
 	move := func(to string) {
@@ -101,6 +110,13 @@ func (s *sitting) run(ctx context.Context, writing func()) (*eds.ExamSocket, err
 	}
 	s.env.Board.Count("started")
 	writing()
+	if s.env.Proctoring {
+		s.proctor = s.startProctoring(ctx)
+		if s.proctor != nil && s.odd.Float64() < s.env.SuspiciousShare {
+			s.suspicious = suspiciousKinds[s.odd.IntN(len(suspiciousKinds))]
+			s.env.Board.Count("proctoring: " + s.suspicious)
+		}
+	}
 
 	share := 0.85 + s.random.Float64()*0.15
 	if s.plan.Profile == scenario.StillWriting {
@@ -111,7 +127,12 @@ func (s *sitting) run(ctx context.Context, writing func()) (*eds.ExamSocket, err
 	halfway := len(toAnswer) / 2
 
 	for index, question := range toAnswer {
-		if err := pause(ctx, time.Duration(float64(gap)*(0.5+s.random.Float64()))); err != nil {
+		s.proctor.enter(question.ID)
+		wait := time.Duration(float64(gap) * (0.5 + s.random.Float64()))
+		if s.suspicious == Rushed && s.odd.Float64() < 0.7 {
+			wait = time.Duration(600+s.odd.IntN(1800)) * time.Millisecond
+		}
+		if err := pause(ctx, wait); err != nil {
 			return nil, err
 		}
 		if err := s.answer(ctx, question); err != nil {
@@ -121,8 +142,13 @@ func (s *sitting) run(ctx context.Context, writing func()) (*eds.ExamSocket, err
 			if err := s.disrupt(ctx); err != nil {
 				return nil, err
 			}
+			if err := s.proctor.misbehave(ctx, s.suspicious); err != nil {
+				return nil, err
+			}
 		}
+		s.proctor.tick(ctx)
 	}
+	s.proctor.finish(ctx)
 
 	if s.plan.Profile == scenario.StillWriting {
 		s.env.Board.Count("still writing at end")

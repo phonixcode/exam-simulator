@@ -3,6 +3,7 @@ package runner
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/MorgenExamV2/exam-simulator/internal/results"
 	"github.com/MorgenExamV2/exam-simulator/internal/sim"
@@ -68,7 +69,42 @@ func (r *Runner) verify(ctx context.Context) error {
 		)
 	}
 	r.logf("   ECS shows %d/%d centres downloaded and %d/%d uploaded", downloaded, len(r.centres), uploaded, len(r.centres))
+	if r.scenario.Exam.Proctoring.Enabled {
+		return r.verifyProctoring(ctx)
+	}
 	return nil
+}
+
+func (r *Runner) verifyProctoring(ctx context.Context) error {
+	expected := len(r.centres) * len(r.sessions)
+	giveUp := time.Now().Add(5 * time.Minute)
+	for {
+		status, err := r.ecs.ProctoringStatus(ctx, r.result.ExamID)
+		if err != nil {
+			return fmt.Errorf("ECS proctoring status: %w", err)
+		}
+		analysed := status.Analysis.Queued+status.Analysis.Running == 0 && status.Analysis.LastCompletedAt != nil
+		done := status.Packages.Extracted+status.Packages.Failed >= expected && analysed
+		if done || time.Now().After(giveUp) {
+			finished := "no"
+			if analysed {
+				finished = "yes"
+			}
+			r.logf("   ECS proctoring: %d of %d packages extracted, %d failed, analysis finished: %s",
+				status.Packages.Extracted, expected, status.Packages.Failed, finished)
+			r.result.Checks = append(r.result.Checks,
+				count("Proctoring packages extracted in ECS", expected, status.Packages.Extracted),
+				count("Proctoring packages that failed in ECS", 0, status.Packages.Failed),
+				results.Check{Name: "Proctoring analysis finished in ECS", Expected: "yes", Actual: finished, OK: analysed},
+			)
+			return nil
+		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(5 * time.Second):
+		}
+	}
 }
 
 func count(name string, expected, actual int) results.Check {

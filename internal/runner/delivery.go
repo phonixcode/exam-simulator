@@ -192,6 +192,8 @@ func (r *Runner) sit(ctx context.Context, session *sessionRun) error {
 		AllowChrome: func(ctx context.Context, registrationNumber string) error {
 			return r.allowChrome(ctx, session.code, registrationNumber, "Simulated: Secure Browser crashed during the exam.")
 		},
+		Proctoring:      r.scenario.Exam.Proctoring.Enabled,
+		SuspiciousShare: r.scenario.Exam.Proctoring.SuspiciousShare,
 	}
 	stopWatching := r.watch(session.board)
 	defer stopWatching()
@@ -309,6 +311,18 @@ func (r *Runner) endSession(ctx context.Context, session *sessionRun) error {
 	return err
 }
 
+func (r *Runner) uploadProctoring(ctx context.Context, session *sessionRun, centre *sittingCentre) error {
+	if !r.scenario.Exam.Proctoring.Enabled {
+		return nil
+	}
+	label := centre.Code + " proctoring upload"
+	if err := r.retry(ctx, time.Now().Add(3*time.Minute), label, func() error { return centre.Admin.UploadProctoring(ctx, centre.SessionID) }); err != nil {
+		return err
+	}
+	r.logf("   %s: %s proctoring data uploaded", centre.Code, session.code)
+	return nil
+}
+
 var finalUploadStages = []string{"COMPLETED", "PARTIAL", "FAILED", "INTERRUPTED"}
 
 func (r *Runner) upload(ctx context.Context, session *sessionRun) error {
@@ -333,7 +347,7 @@ func (r *Runner) upload(ctx context.Context, session *sessionRun) error {
 				if upload.Stage != "COMPLETED" {
 					return fmt.Errorf("upload ended %s (%d of %d parts acknowledged)", upload.Stage, upload.Parts.Acked, upload.Parts.Total)
 				}
-				return nil
+				return r.uploadProctoring(ctx, session, centre)
 			}
 			if time.Now().After(giveUp) {
 				return fmt.Errorf("upload still %s after 20 minutes", upload.Stage)

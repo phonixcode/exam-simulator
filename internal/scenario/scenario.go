@@ -45,16 +45,23 @@ type EDSServer struct {
 }
 
 type Exam struct {
-	Name             string    `yaml:"name"`
-	Format           string    `yaml:"format"`
-	DeliveryMethod   string    `yaml:"deliveryMethod"`
-	ClientVersion    string    `yaml:"clientVersion"`
-	DurationMinutes  int       `yaml:"durationMinutes"`
-	StartLeadMinutes int       `yaml:"startLeadMinutes"`
-	TimeTrapMinutes  int       `yaml:"timeTrapMinutes"`
-	StartCode        string    `yaml:"startCode"`
-	Sessions         []Session `yaml:"sessions"`
-	Papers           []Paper   `yaml:"papers"`
+	Name             string     `yaml:"name"`
+	Format           string     `yaml:"format"`
+	DeliveryMethod   string     `yaml:"deliveryMethod"`
+	ClientVersion    string     `yaml:"clientVersion"`
+	DurationMinutes  int        `yaml:"durationMinutes"`
+	StartLeadMinutes int        `yaml:"startLeadMinutes"`
+	TimeTrapMinutes  int        `yaml:"timeTrapMinutes"`
+	StartCode        string     `yaml:"startCode"`
+	Proctoring       Proctoring `yaml:"proctoring"`
+	Sessions         []Session  `yaml:"sessions"`
+	Papers           []Paper    `yaml:"papers"`
+}
+
+type Proctoring struct {
+	Enabled         bool    `yaml:"enabled"`
+	SnapshotSeconds int     `yaml:"snapshotSeconds"`
+	SuspiciousShare float64 `yaml:"suspiciousShare"`
 }
 
 type Session struct {
@@ -165,6 +172,7 @@ var deliveryMethods = []string{"WEB_CBT", "SECURE_BROWSER_CBT", "OFFLINE_CBT"}
 const (
 	ModeExam   = "exam"
 	ModeUpload = "upload"
+	ModeSetup  = "setup"
 )
 
 const (
@@ -251,6 +259,9 @@ func (s *Scenario) applyDefaults() {
 	if s.Exam.TimeTrapMinutes == 0 {
 		s.Exam.TimeTrapMinutes = 60
 	}
+	if s.Exam.Proctoring.Enabled && s.Exam.Proctoring.SnapshotSeconds == 0 {
+		s.Exam.Proctoring.SnapshotSeconds = 60
+	}
 	codes := make([]string, len(s.Exam.Papers))
 	for i := range s.Exam.Papers {
 		paper := &s.Exam.Papers[i]
@@ -330,8 +341,8 @@ func (s *Scenario) validate() error {
 	if s.ECS.Email == "" || s.ECS.Password == "" {
 		add("ecs.email and ecs.password are required")
 	}
-	if s.Mode != ModeExam && s.Mode != ModeUpload {
-		add("mode must be %s or %s", ModeExam, ModeUpload)
+	if s.Mode != ModeExam && s.Mode != ModeUpload && s.Mode != ModeSetup {
+		add("mode must be %s, %s or %s", ModeExam, ModeUpload, ModeSetup)
 	}
 	if s.Mode == ModeExam && len(s.EDS) == 0 {
 		add("eds: list at least one EDS server")
@@ -359,6 +370,17 @@ func (s *Scenario) validate() error {
 
 	if !slices.Contains(deliveryMethods, s.Exam.DeliveryMethod) {
 		add("exam.deliveryMethod must be one of %s", strings.Join(deliveryMethods, ", "))
+	}
+	if proctoring := s.Exam.Proctoring; proctoring.Enabled {
+		if s.Exam.DeliveryMethod == "OFFLINE_CBT" {
+			add("exam.proctoring needs exam.deliveryMethod WEB_CBT or SECURE_BROWSER_CBT")
+		}
+		if proctoring.SnapshotSeconds < 60 || proctoring.SnapshotSeconds > 3600 {
+			add("exam.proctoring.snapshotSeconds must be 60 to 3600")
+		}
+		if proctoring.SuspiciousShare < 0 || proctoring.SuspiciousShare > 1 {
+			add("exam.proctoring.suspiciousShare must be 0 to 1")
+		}
 	}
 	if s.Exam.Format != FormatSingle && s.Exam.Format != FormatCombined {
 		add("exam.format must be %s or %s", FormatSingle, FormatCombined)

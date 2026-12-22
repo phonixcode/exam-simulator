@@ -17,6 +17,7 @@ exam:
   deliveryMethod: WEB_CBT
   durationMinutes: 30
   timeTrapMinutes: 60
+  proctoring: { enabled: true, suspiciousShare: 0.2 }
   papers:
     - { code: GOV, name: Government, generate: { MCQ: 20 } }
     - { code: HIS, name: History, generate: { MCQ: 20 } }

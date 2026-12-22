@@ -20,6 +20,19 @@ import (
 
 var generatedStates = []string{"Lagos", "Oyo", "Kano", "Enugu", "Abia", "Rivers", "Kaduna", "Edo", "Bauchi", "Osun"}
 
+var generatedLGAs = map[string][]string{
+	"Lagos":  {"Ikeja", "Surulere", "Alimosho"},
+	"Oyo":    {"Ibadan North", "Ogbomosho North"},
+	"Kano":   {"Nassarawa", "Fagge"},
+	"Enugu":  {"Enugu North", "Nsukka"},
+	"Abia":   {"Umuahia North", "Aba South"},
+	"Rivers": {"Port Harcourt", "Obio/Akpor"},
+	"Kaduna": {"Kaduna North", "Zaria"},
+	"Edo":    {"Oredo", "Egor"},
+	"Bauchi": {"Bauchi", "Katagum"},
+	"Osun":   {"Osogbo", "Ife Central"},
+}
+
 func (r *Runner) preflight(ctx context.Context) error {
 	if err := r.ecs.Health(ctx); err != nil {
 		return fmt.Errorf("ECS at %s is not reachable: %w", r.scenario.ECS.URL, err)
@@ -89,6 +102,15 @@ func (r *Runner) setupExam(ctx context.Context) error {
 	default:
 		settings["timeTrapMode"] = "CUSTOM"
 		settings["customTimeTrapMinutes"] = s.Exam.TimeTrapMinutes
+	}
+	if proctoring := s.Exam.Proctoring; proctoring.Enabled {
+		if s.SecureBrowser() {
+			settings["proctoringEnabled"] = true
+		} else {
+			settings["webProctoringEnabled"] = true
+		}
+		settings["proctoringSnapshotIntervalSeconds"] = proctoring.SnapshotSeconds
+		settings["proctoringEventSnapshots"] = true
 	}
 	if err := r.ecs.UpdateSettings(ctx, examID, settings); err != nil {
 		return fmt.Errorf("exam settings: %w", err)
@@ -295,6 +317,8 @@ func (r *Runner) linkCentres(ctx context.Context) error {
 			input.State = state
 			input.Address = "Simulated centre, " + state
 			input.Capacity = s.Candidates.PerCentre
+			input.AdminName = fmt.Sprintf("Centre Manager %d", i+1)
+			input.AdminPhone = fmt.Sprintf("0803%07d", 1200000+i*7919)
 		} else {
 			existing, err := r.ecs.FindCentre(ctx, code)
 			if err != nil {
@@ -312,6 +336,10 @@ func (r *Runner) linkCentres(ctx context.Context) error {
 			}
 		}
 		if created {
+			lgas := generatedLGAs[input.State]
+			if err := r.ecs.SetCentreLGA(ctx, code, lgas[(i/len(generatedStates))%len(lgas)]); err != nil {
+				return fmt.Errorf("LGA for %s: %w", code, err)
+			}
 			generated, err := r.ecs.GenerateCentrePassword(ctx, code)
 			if err != nil {
 				return fmt.Errorf("password for %s: %w", code, err)
@@ -415,8 +443,17 @@ func (r *Runner) saveCredentials() error {
 	for _, session := range r.sessions {
 		for _, centre := range session.centres {
 			for _, plan := range centre.plans {
-				if plan.Profile == scenario.Absent {
+				if plan.Profile == scenario.Absent && r.scenario.Mode != scenario.ModeSetup {
 					fmt.Fprintf(&b, "absent %s %s %s\n", session.code, centre.Code, plan.RegistrationNumber)
+				}
+			}
+		}
+	}
+	if r.scenario.Mode == scenario.ModeSetup {
+		for _, session := range r.sessions {
+			for _, centre := range session.centres {
+				for _, plan := range centre.plans {
+					fmt.Fprintf(&b, "candidate %s %s %s\n", session.code, centre.Code, plan.RegistrationNumber)
 				}
 			}
 		}

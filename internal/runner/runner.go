@@ -101,6 +101,10 @@ func (r *Runner) Run(ctx context.Context) (*results.Result, error) {
 		{"Set up exam in ECS", r.setupExam},
 		{"Load answer keys", r.loadAnswerKeys},
 	})
+	if r.scenario.Mode == scenario.ModeSetup {
+		r.closeOut(failure)
+		return r.result, r.writeOutputs()
+	}
 	if r.scenario.Mode == scenario.ModeUpload {
 		if failure == nil {
 			failure = r.runPhases(ctx, []phase{

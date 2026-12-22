@@ -113,6 +113,10 @@ exam:
   durationMinutes: 60               # default for sessions that don't set one
   startLeadMinutes: 2               # first session starts this long after the run begins
   timeTrapMinutes: 60               # 60, 90 or any custom number
+  proctoring:                       # optional; off by default
+    enabled: true                   # turns on proctoring for the exam and sends events + snapshots
+    snapshotSeconds: 60             # 60-3600, scheduled snapshot interval
+    suspiciousShare: 0.2            # share of candidates who rush, switch tabs, look away, show a second face or leave the camera
   sessions:                         # optional; see "Sessions" below
     - { name: Mathematics, papers: [MTH] }
     - { name: Physics, durationMinutes: 90, papers: [PHY] }
@@ -227,6 +231,14 @@ maths in the maths style instead.
 Each candidate gets a behaviour for each session separately. They answer option
 questions correctly with a probability set by an "ability" score, using the real
 answer keys, so grading and score reports look realistic.
+
+## Setup mode (manual testing)
+
+`mode: setup` only sets the exam up in ECS: papers, sessions, centres with
+passwords, and candidates, then publishes it. Nothing is downloaded and no one
+sits, so people can test the rest by hand. `credentials.txt` lists every
+candidate's registration number with their session and centre. `eds:` may be
+left out.
 
 ## Upload mode (grading load)
 
